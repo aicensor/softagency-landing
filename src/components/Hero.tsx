@@ -8,46 +8,48 @@ const TRANSITION_MS = 900;
 
 const slides = [
   {
-    id: "engineering",
-    tag: "Software Engineering",
+    id: "software",
+    tag: "Software Development",
     headingJSX: (
       <>
-        Building digital <span className="gradient-text">products</span> that
-        drive real business <span className="gradient-text">growth</span>
+        Offering next-gen <span className="gradient-text">software</span>{" "}
+        solutions with industry <span className="gradient-text">expertise</span>
       </>
     ),
     description:
-      "From web & mobile apps to AI systems and cloud infrastructure — we engineer scalable solutions with obsessive attention to quality.",
+      "End-to-end software engineering for web, mobile, and enterprise platforms. We build scalable, secure applications that drive real business outcomes.",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
   },
   {
-    id: "design",
-    tag: "Product Design",
-    headingJSX: (
-      <>
-        Crafting <span className="gradient-text">user-centered</span> experiences
-        that <span className="gradient-text">stand out</span>
-      </>
-    ),
-    description:
-      "Our design team combines research, business analysis, testing, and creativity to craft products people love and businesses rely on.",
-    image:
-      "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&q=80",
-  },
-  {
     id: "ai",
-    tag: "Data Science & AI",
+    tag: "AI Technology",
     headingJSX: (
       <>
-        Offering real-time <span className="gradient-text">visibility</span> into
-        your data by integrating <span className="gradient-text">AI</span>
+        Increasing digital transformation{" "}
+        <span className="gradient-text">velocity</span> with{" "}
+        <span className="gradient-text">AI</span>
       </>
     ),
     description:
-      "Leverage predictive models, generative AI, and intelligent automation to gain deeper insights, accelerate decisions, and boost value.",
+      "From predictive analytics to agentic AI systems — we integrate intelligent automation that transforms how your business operates and scales.",
     image:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+  },
+  {
+    id: "datascience",
+    tag: "Data Science",
+    headingJSX: (
+      <>
+        Offering real-time <span className="gradient-text">visibility</span>{" "}
+        into your data by integrating{" "}
+        <span className="gradient-text">data science</span>
+      </>
+    ),
+    description:
+      "Build robust data pipelines, analytics dashboards, and ML models that turn raw data into actionable insights driving smarter decisions.",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
   },
   {
     id: "consulting",
@@ -65,16 +67,11 @@ const slides = [
   },
 ];
 
-// For infinite loop: [clone-last, ...originals, clone-first]
-// Index 0 = clone of slide 4 (consulting)
-// Index 1-4 = real slides
-// Index 5 = clone of slide 1 (engineering)
 const totalSlides = slides.length;
 
 function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
   return (
     <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full px-2">
-      {/* Left: Text */}
       <div className="flex flex-col justify-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-color bg-surface/50 backdrop-blur-sm mb-8 w-fit">
           <span className="text-accent text-xs">✦</span>
@@ -105,7 +102,6 @@ function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
         </a>
       </div>
 
-      {/* Right: Image */}
       <div className="relative flex items-center justify-center">
         <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-accent/5 border border-border-color">
           <img
@@ -117,7 +113,6 @@ function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#08081a]/40 via-transparent to-transparent" />
         </div>
 
-        {/* Floating badge: Ratings */}
         <div className="absolute -right-2 top-1/3 bg-white text-black rounded-xl px-4 py-3 shadow-xl flex items-center gap-2 z-20">
           <div className="flex">
             {[...Array(5)].map((_, i) => (
@@ -132,7 +127,6 @@ function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
           <span className="text-sm font-bold">4.9 Ratings</span>
         </div>
 
-        {/* Floating badge: Clients */}
         <div className="absolute -left-2 bottom-8 bg-white text-black rounded-xl px-5 py-3 shadow-xl flex items-center gap-3 z-20">
           <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
             <Users size={18} className="text-accent" />
@@ -141,13 +135,10 @@ function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
             <div className="text-[11px] text-gray-500 leading-none">
               Trusted By
             </div>
-            <div className="text-lg font-black leading-tight">
-              900+ Clients
-            </div>
+            <div className="text-lg font-black leading-tight">50+ Clients</div>
           </div>
         </div>
 
-        {/* Ambient glow */}
         <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-accent/5 blur-[100px] rounded-full" />
       </div>
     </div>
@@ -155,7 +146,6 @@ function SlideContent({ slide }: { slide: (typeof slides)[0] }) {
 }
 
 export default function Hero() {
-  // Internal index: 0 = clone-last, 1..4 = real, 5 = clone-first
   const [internalIndex, setInternalIndex] = useState(1);
   const [animated, setAnimated] = useState(true);
   const dragStartX = useRef(0);
@@ -165,15 +155,9 @@ export default function Hero() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [dragOffset, setDragOffset] = useState(0);
 
-  // The extended slides array: [clone-last, slide0, slide1, slide2, slide3, clone-first]
-  const extendedSlides = [
-    slides[totalSlides - 1],
-    ...slides,
-    slides[0],
-  ];
-  const extendedCount = extendedSlides.length; // 6
+  const extendedSlides = [slides[totalSlides - 1], ...slides, slides[0]];
+  const extendedCount = extendedSlides.length;
 
-  // Real slide index (0-3)
   const realIndex =
     internalIndex <= 0
       ? totalSlides - 1
@@ -181,10 +165,8 @@ export default function Hero() {
       ? 0
       : internalIndex - 1;
 
-  // After transition to a clone, silently jump to the real slide
   const handleTransitionEnd = useCallback(() => {
     if (internalIndex <= 0) {
-      // At clone-last → jump to real last
       isJumping.current = true;
       setAnimated(false);
       setInternalIndex(totalSlides);
@@ -195,7 +177,6 @@ export default function Hero() {
         });
       });
     } else if (internalIndex > totalSlides) {
-      // At clone-first → jump to real first
       isJumping.current = true;
       setAnimated(false);
       setInternalIndex(1);
@@ -220,13 +201,6 @@ export default function Hero() {
     setInternalIndex((p) => p - 1);
   }, []);
 
-  const goToReal = useCallback((realIdx: number) => {
-    if (isJumping.current) return;
-    setAnimated(true);
-    setInternalIndex(realIdx + 1);
-  }, []);
-
-  // Auto-slide
   useEffect(() => {
     const timer = setInterval(() => {
       if (!isDragging.current && !isJumping.current) {
@@ -236,7 +210,6 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [goNext]);
 
-  // Mouse drag
   const handleMouseDown = (e: React.MouseEvent) => {
     if (isJumping.current) return;
     dragStartX.current = e.clientX;
@@ -264,7 +237,6 @@ export default function Hero() {
     }
   };
 
-  // Touch
   const handleTouchStart = (e: React.TouchEvent) => {
     if (isJumping.current) return;
     dragStartX.current = e.touches[0].clientX;
@@ -311,7 +283,6 @@ export default function Hero() {
       onTouchMove={handleTouchMove}
       onTouchEnd={finishTouch}
     >
-      {/* Subtle grid background */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -353,7 +324,6 @@ export default function Hero() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

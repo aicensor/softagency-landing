@@ -4,168 +4,144 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const categories = ["All", "Web", "Mobile", "AI", "E-Commerce", "Web3", "FinTech"];
+const categories = ["All", "Web & Mobile", "Product Design", "DevOps & Cloud", "Data & AI", "Digital Commerce", "Consulting"];
 
 const projects = [
-  // --- AI (3) ---
-  {
-    title: "HealthAI Dashboard",
-    category: "AI",
-    description: "Clinical data management platform with AI diagnostics and real-time patient monitoring.",
-    tags: ["Python", "Django", "TensorFlow", "React"],
-    gradient: "from-[#0ea5e9] to-[#6366f1]",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
-  },
-  {
-    title: "VisionSense",
-    category: "AI",
-    description: "Computer vision pipeline for manufacturing QA — detects defects with 99.7% accuracy.",
-    tags: ["PyTorch", "OpenCV", "FastAPI", "Edge"],
-    gradient: "from-[#8b5cf6] to-[#a78bfa]",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
-  },
-  {
-    title: "LegalMind Agent",
-    category: "AI",
-    description: "Agentic RAG system for law firms — reviews contracts and flags risk clauses in seconds.",
-    tags: ["LangChain", "OpenAI", "Pinecone", "Next.js"],
-    gradient: "from-[#64748b] to-[#475569]",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
-  },
-
-  // --- Web (3) ---
-  {
-    title: "DataForge SaaS",
-    category: "Web",
-    description: "Enterprise data pipeline builder with visual workflow editor and 50+ integrations.",
-    tags: ["Vue.js", "Python", "PostgreSQL", "Docker"],
-    gradient: "from-[#7c6ef0] to-[#b4a8ff]",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-  },
+  // --- Web & Mobile ---
   {
     title: "TeamSync Portal",
-    category: "Web",
-    description: "Real-time collaboration platform with Kanban boards, document co-editing, and video rooms.",
+    category: "Web & Mobile",
+    description: "Real-time collaboration platform with Kanban boards, document co-editing, and video conferencing rooms.",
     tags: ["Next.js", "Socket.io", "Redis", "AWS"],
     gradient: "from-[#0ea5e9] to-[#38bdf8]",
     image: "https://images.unsplash.com/photo-1531498860502-7c67cf02f657?w=800&q=80",
   },
   {
-    title: "EduVerse LMS",
-    category: "Web",
-    description: "Learning management system with AI-powered course recommendations and live classrooms.",
-    tags: ["React", "Node.js", "MongoDB", "WebRTC"],
+    title: "SwiftRide",
+    category: "Web & Mobile",
+    description: "On-demand ride-sharing platform with real-time GPS tracking, fare estimation, and driver management.",
+    tags: ["React Native", "Node.js", "Redis", "Google Maps"],
     gradient: "from-[#f59e0b] to-[#fbbf24]",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80",
-  },
-
-  // --- Mobile (3) ---
-  {
-    title: "CityPulse App",
-    category: "Mobile",
-    description: "Real-time urban analytics app with AR navigation, event discovery, and community features.",
-    tags: ["React Native", "Firebase", "AR", "Maps"],
-    gradient: "from-[#06b6d4] to-[#22d3ee]",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80",
   },
   {
     title: "FitTrack Pro",
-    category: "Mobile",
-    description: "Fitness coaching app with AI workout plans, wearable sync, and social challenges.",
+    category: "Web & Mobile",
+    description: "Cross-platform fitness coaching app with AI workout plans, wearable sync, and social challenges.",
     tags: ["Flutter", "Dart", "HealthKit", "Firebase"],
     gradient: "from-[#ef4444] to-[#f97316]",
     image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80",
   },
+
+  // --- Product Engineering ---
   {
-    title: "QuickDeliver",
-    category: "Mobile",
-    description: "On-demand delivery app with real-time GPS tracking and route optimization.",
-    tags: ["React Native", "Node.js", "Maps", "Stripe"],
-    gradient: "from-[#10b981] to-[#34d399]",
-    image: "https://images.unsplash.com/photo-1526367790999-0150786686a2?w=800&q=80",
+    title: "EduVerse LMS",
+    category: "Product Design",
+    description: "Learning management system with AI-powered course recommendations and live virtual classrooms.",
+    tags: ["React", "Node.js", "MongoDB", "WebRTC"],
+    gradient: "from-[#f59e0b] to-[#fbbf24]",
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80",
+  },
+  {
+    title: "HealthTrack Pro",
+    category: "Product Design",
+    description: "End-to-end telemedicine platform from discovery sprint to launch with 50K+ active users.",
+    tags: ["Figma", "Next.js", "Prisma", "AWS"],
+    gradient: "from-[#0ea5e9] to-[#6366f1]",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
   },
 
-  // --- E-Commerce (3) ---
+  // --- DevOps & Cloud ---
+  {
+    title: "CloudOps Platform",
+    category: "DevOps & Cloud",
+    description: "Multi-cloud infrastructure management with automated scaling, monitoring, and cost optimization.",
+    tags: ["Terraform", "Kubernetes", "AWS", "Prometheus"],
+    gradient: "from-[#06b6d4] to-[#22d3ee]",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
+  },
+  {
+    title: "DeployPilot CI/CD",
+    category: "DevOps & Cloud",
+    description: "Zero-downtime deployment pipeline with canary releases, rollback automation, and performance gates.",
+    tags: ["GitHub Actions", "Docker", "ArgoCD", "K8s"],
+    gradient: "from-[#a78bfa] to-[#7c3aed]",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+  },
+
+  // --- Data & AI ---
+  {
+    title: "HealthAI Dashboard",
+    category: "Data & AI",
+    description: "Clinical data management platform with AI diagnostics and real-time patient monitoring for hospitals.",
+    tags: ["Python", "TensorFlow", "React", "FHIR"],
+    gradient: "from-[#8b5cf6] to-[#a78bfa]",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
+  },
+  {
+    title: "VisionSense QA",
+    category: "Data & AI",
+    description: "Computer vision pipeline for manufacturing quality assurance — detects defects with 99.7% accuracy.",
+    tags: ["PyTorch", "OpenCV", "FastAPI", "Edge"],
+    gradient: "from-[#7c6ef0] to-[#b4a8ff]",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+  },
+  {
+    title: "LegalMind Agent",
+    category: "Data & AI",
+    description: "Agentic RAG system for law firms — reviews contracts and flags risk clauses in seconds.",
+    tags: ["LangChain", "OpenAI", "Pinecone", "Next.js"],
+    gradient: "from-[#64748b] to-[#475569]",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
+  },
+  {
+    title: "InsightHub BI",
+    category: "Data & AI",
+    description: "Business intelligence platform with drag-and-drop dashboard builder and automated anomaly detection.",
+    tags: ["React", "D3.js", "Python", "Snowflake"],
+    gradient: "from-[#10b981] to-[#34d399]",
+    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80",
+  },
+
+  // --- E-Commerce ---
   {
     title: "LuxeMarket",
-    category: "E-Commerce",
-    description: "Premium headless commerce with 3D product visualization and AI recommendations.",
-    tags: ["Next.js", "Stripe", "Three.js", "Node"],
+    category: "Digital Commerce",
+    description: "Premium headless commerce platform with 3D product visualization and AI-powered recommendations.",
+    tags: ["Next.js", "Stripe", "Three.js", "Sanity"],
     gradient: "from-[#f59e0b] to-[#ef4444]",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
   },
   {
     title: "FreshBox Grocery",
-    category: "E-Commerce",
+    category: "Digital Commerce",
     description: "Grocery delivery platform with smart inventory, subscription boxes, and same-day fulfillment.",
     tags: ["Next.js", "Prisma", "Stripe", "Redis"],
     gradient: "from-[#10b981] to-[#059669]",
     image: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800&q=80",
   },
-  {
-    title: "ArtVault Marketplace",
-    category: "E-Commerce",
-    description: "Curated digital art marketplace with creator tools and print-on-demand integration.",
-    tags: ["React", "Node.js", "Stripe Connect", "S3"],
-    gradient: "from-[#ec4899] to-[#f472b6]",
-    image: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&q=80",
-  },
 
-  // --- Web3 (3) ---
+  // --- Consulting ---
   {
-    title: "DeFi Swap Protocol",
-    category: "Web3",
-    description: "Decentralized exchange with automated market making and cross-chain bridge integration.",
-    tags: ["Solidity", "React", "Ethereum", "GraphQL"],
-    gradient: "from-[#a78bfa] to-[#7c3aed]",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80",
+    title: "FinTech Modernization",
+    category: "Consulting",
+    description: "Architecture review and digital transformation strategy for a legacy banking system serving 2M+ users.",
+    tags: ["Architecture", "Microservices", "Cloud Migration"],
+    gradient: "from-[#64748b] to-[#94a3b8]",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80",
   },
   {
-    title: "NFT Launchpad",
-    category: "Web3",
-    description: "No-code NFT collection launcher with generative art engine and whitelist management.",
-    tags: ["Solidity", "Next.js", "IPFS", "Ethers.js"],
-    gradient: "from-[#6366f1] to-[#818cf8]",
-    image: "https://images.unsplash.com/photo-1644143379190-08a5f055de1d?w=800&q=80",
-  },
-  {
-    title: "ChainGov DAO",
-    category: "Web3",
-    description: "DAO governance toolkit with on-chain voting, treasury management, and delegation.",
-    tags: ["Solana", "Rust", "React", "Anchor"],
-    gradient: "from-[#06b6d4] to-[#0284c7]",
-    image: "https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=800&q=80",
-  },
-
-  // --- FinTech (3) ---
-  {
-    title: "AgentTrade Platform",
-    category: "FinTech",
-    description: "AI-powered algorithmic trading with real-time analytics and ML-driven strategies.",
-    tags: ["Python", "React", "ML", "WebSocket"],
-    gradient: "from-[#7c6ef0] to-[#6366f1]",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",
-  },
-  {
-    title: "PayStream",
-    category: "FinTech",
-    description: "B2B payment orchestration with multi-rail processing and real-time reconciliation.",
-    tags: ["Node.js", "PostgreSQL", "Stripe", "Plaid"],
-    gradient: "from-[#10b981] to-[#06b6d4]",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80",
-  },
-  {
-    title: "RiskLens Analytics",
-    category: "FinTech",
-    description: "Real-time risk assessment platform with regulatory compliance automation and reporting.",
-    tags: ["Python", "React", "PostgreSQL", "AWS"],
-    gradient: "from-[#f59e0b] to-[#d97706]",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    title: "AI Readiness Audit",
+    category: "Consulting",
+    description: "CTO-as-a-Service engagement — assessed AI maturity, built roadmap, and hired ML team for Series B startup.",
+    tags: ["Strategy", "AI Assessment", "Team Building"],
+    gradient: "from-[#f97316] to-[#fb923c]",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
   },
 ];
 
 export default function Work() {
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("Web & Mobile");
 
   const filtered =
     activeFilter === "All"
@@ -184,7 +160,7 @@ export default function Work() {
           className="text-center mb-16"
         >
           <span className="text-accent text-sm font-medium tracking-widest uppercase mb-4 block">
-            Portfolio
+            Case Studies
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             Selected <span className="gradient-text">Work</span>
@@ -228,7 +204,6 @@ export default function Work() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="group relative rounded-2xl overflow-hidden border border-border-color hover:border-accent/30 transition-all duration-500 card-lift cursor-pointer"
             >
-              {/* Background image */}
               <div className="relative h-56 overflow-hidden">
                 <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-80`} />
                 <img
@@ -239,20 +214,17 @@ export default function Work() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent" />
 
-                {/* Hover overlay */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20">
                     <ArrowUpRight size={22} className="text-white" />
                   </div>
                 </div>
 
-                {/* Category badge */}
                 <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-white text-xs font-medium border border-white/10">
                   {project.category}
                 </div>
               </div>
 
-              {/* Content */}
               <div className="p-6 bg-surface">
                 <h3 className="text-lg font-semibold mb-2 group-hover:text-accent transition-colors">
                   {project.title}

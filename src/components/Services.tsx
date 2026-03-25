@@ -25,14 +25,13 @@ const categories = [
     id: "product",
     title: "Digital Product Engineering",
     description:
-      "End-to-end product development from ideation to launch. We combine UX research, design systems, and agile engineering to build products people love and businesses rely on.",
+      "End-to-end product development from ideation to launch. We combine UX research, design systems, and agile engineering to build products users love.",
     image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600&q=80",
     subServices: [
-      "UI/UX Design",
-      "MVP Development",
-      "SaaS Platforms",
-      "Product Roadmapping",
-      "Usability Testing",
+      "Discovery Sprint",
+      "UX/UI Design",
+      "Product Development",
+      "Managed Support",
     ],
   },
   {
@@ -50,17 +49,17 @@ const categories = [
     ],
   },
   {
-    id: "ecommerce",
-    title: "E-Commerce & Web3",
+    id: "dataanalysis",
+    title: "Data Analysis",
     description:
-      "Headless commerce platforms, custom storefronts, smart contracts, DApps, and DeFi protocols. We build the future of digital transactions and decentralized applications.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80",
+      "Turn complex datasets into clear, actionable business intelligence. Interactive dashboards, automated reporting, and deep statistical analysis for data-driven decisions.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",
     subServices: [
-      "Headless Commerce",
-      "Smart Contracts",
-      "DeFi & DApps",
-      "NFT Platforms",
-      "Payment Integration",
+      "Analytics Dashboards",
+      "Business Intelligence",
+      "Statistical Analysis",
+      "Data Visualization",
+      "Automated Reporting",
     ],
   },
   {
@@ -71,17 +70,17 @@ const categories = [
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80",
     subServices: [
       "Data Pipelines",
-      "Analytics Dashboards",
+      "Data Warehousing",
       "Real-time Streaming",
       "Data Lake Architecture",
-      "Business Intelligence",
+      "ETL / ELT",
     ],
   },
   {
     id: "aiml",
     title: "AI/ML Services",
     description:
-      "Agentic AI systems, LLM integrations, RAG pipelines, computer vision, and predictive analytics. We bring AI from concept to production with measurable business impact.",
+      "Agentic AI systems, LLM integrations, RAG pipelines, computer vision, and predictive analytics. We bring AI from concept to production with measurable impact.",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
     subServices: [
       "Agentic AI Systems",
@@ -95,14 +94,15 @@ const categories = [
     id: "consulting",
     title: "IT Consulting",
     description:
-      "Strategic technology guidance for ambitious businesses. We help you define product strategy, validate ideas, and select the right architecture — ensuring your investments drive long-term growth.",
+      "We help you find a balance between your idea and market trends to develop a clear product vision and bring it to life — from strategy to execution.",
     image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80",
     subServices: [
-      "Technical Audits",
-      "AI Readiness Assessment",
-      "CTO-as-a-Service",
-      "Architecture Review",
-      "Digital Transformation Strategy",
+      "IT Strategy",
+      "Product Management",
+      "Project Management",
+      "Digital Transformation",
+      "App Modernization",
+      "App Support",
     ],
   },
   {
@@ -159,8 +159,8 @@ export default function Services() {
           </h2>
           <p className="text-muted text-base md:text-lg max-w-4xl leading-relaxed">
             Whether you need enterprise software solutions or digital
-            transformation, we help you move from ideas to action with 14+ tech
-            stacks, senior engineers, and a relentless focus on shipping.
+            transformation, we help you move from ideas to action with our
+            pre-vetted engineers, 15+ tech stacks, and a relentless focus on shipping.
           </p>
         </motion.div>
 
@@ -172,7 +172,6 @@ export default function Services() {
             gridTemplateRows: "280px 280px",
           }}
         >
-          {/* Tiles: 8 items placed in a 4×2 sub-grid (cols 1-4, rows 1-2) */}
           {categories.map((cat, i) => {
             const isActive = current === i;
             const col = (i % 4) + 1;
@@ -233,7 +232,6 @@ export default function Services() {
                     {active.description}
                   </p>
 
-                  {/* Sub-service links */}
                   <ul className="space-y-3">
                     {active.subServices.map((sub) => (
                       <li key={sub}>

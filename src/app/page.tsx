@@ -4,7 +4,6 @@ import TrustBar from "@/components/TrustBar";
 import Services from "@/components/Services";
 import TechStack from "@/components/TechStack";
 import Process from "@/components/Process";
-import Work from "@/components/Work";
 import Industries from "@/components/Industries";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -19,7 +18,6 @@ export default function Home() {
         <Services />
         <TechStack />
         <Process />
-        <Work />
         <Industries />
         <Contact />
       </main>

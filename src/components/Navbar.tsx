@@ -57,6 +57,12 @@ export default function Navbar() {
               </a>
             ))}
             <a
+              href="#apply"
+              className="px-5 py-2.5 border border-accent text-accent text-sm font-medium rounded-lg hover:bg-accent/10 transition-all duration-300"
+            >
+              Apply
+            </a>
+            <a
               href="#contact"
               className="px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent/90 transition-all duration-300 hover:shadow-[0_0_30px_rgba(108,92,231,0.3)]"
             >
@@ -98,9 +104,16 @@ export default function Navbar() {
                 </motion.a>
               ))}
               <a
+                href="#apply"
+                onClick={() => setMobileOpen(false)}
+                className="mt-4 px-6 py-3 border border-accent text-accent text-lg font-medium rounded-lg text-center"
+              >
+                Apply
+              </a>
+              <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 px-6 py-3 bg-accent text-white text-lg font-medium rounded-lg text-center"
+                className="px-6 py-3 bg-accent text-white text-lg font-medium rounded-lg text-center"
               >
                 Start a Project
               </a>

@@ -8,7 +8,8 @@ const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Tech", href: "#tech" },
   { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
+  { label: "Industries", href: "#industries" },
+  { label: "Open Roles", href: "#open-roles" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,11 +38,9 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-all duration-300">
-              <span className="text-accent font-bold text-sm">SW</span>
-            </div>
+            <img src="/logo.svg" alt="Simplex" className="w-10 h-10 rounded-xl" />
             <span className="text-xl font-bold tracking-tight">
-              Simplex<span className="text-accent">Work</span>
+              Simplex
             </span>
           </a>
 

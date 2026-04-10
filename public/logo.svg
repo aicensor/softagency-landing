@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c6ef0" />
+      <stop offset="100%" stop-color="#b4a8ff" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c6ef0" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#b4a8ff" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#0a0a0f" stroke="url(#grad)" stroke-width="3"/>
+
+  <!-- Abstract geometric "S" mark built from two overlapping shapes -->
+  <!-- Top shape -->
+  <path d="M 160 160 L 352 160 C 378 160 400 182 400 208 L 400 232 C 400 258 378 280 352 280 L 256 280" stroke="url(#grad)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Bottom shape -->
+  <path d="M 352 352 L 160 352 C 134 352 112 330 112 304 L 112 280 C 112 254 134 232 160 232 L 256 232" stroke="url(#grad2)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Accent dots -->
+  <circle cx="136" cy="160" r="20" fill="url(#grad)"/>
+  <circle cx="376" cy="352" r="20" fill="url(#grad2)"/>
+</svg>

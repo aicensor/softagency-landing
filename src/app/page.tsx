@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import TechStack from "@/components/TechStack";
 import Process from "@/components/Process";
 import Industries from "@/components/Industries";
+import OpenRoles from "@/components/OpenRoles";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <TechStack />
         <Process />
         <Industries />
+        <OpenRoles />
         <Contact />
       </main>
       <Footer />

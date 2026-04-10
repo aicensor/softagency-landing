@@ -5,21 +5,23 @@ import { Github, Linkedin, Twitter } from "lucide-react";
 
 const footerLinks = {
   Services: [
-    "Web Development",
-    "Mobile Apps",
-    "AI & ML",
-    "E-Commerce",
-    "Web3",
-    "Cloud & DevOps",
+    "IT Consulting",
+    "Digital Product Engineering",
+    "DevOps & Cloud",
+    "Web & Mobile Apps",
+    "AI/ML Services",
+    "Data Engineering",
+    "Data Analysis",
+    "Talent Solution",
   ],
   Company: ["About", "Process", "Careers", "Blog", "Contact"],
   Technologies: [
     "React / Next.js",
-    "Angular / Vue",
     "Python / Django",
     "Node.js",
     ".NET / C#",
-    "React Native",
+    "React Native / Flutter",
+    "AWS / Azure / GCP",
   ],
 };
 
@@ -31,15 +33,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <a href="#" className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                <span className="text-accent font-bold text-sm">SW</span>
-              </div>
+              <img src="/logo.svg" alt="Simplex" className="w-10 h-10 rounded-xl" />
               <span className="text-xl font-bold tracking-tight">
-                Simplex<span className="text-accent">Work</span>
+                Simplex
               </span>
             </a>
             <p className="text-muted text-sm leading-relaxed max-w-sm mb-6">
-              SimplexWork — full-spectrum software engineering.
+              Simplex — full-spectrum software engineering.
               From web to mobile, AI to Web3 — we build the future.
             </p>
             <div className="flex gap-4">
@@ -80,7 +80,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border-color flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} SimplexWork. All rights reserved.
+            &copy; {new Date().getFullYear()} Simplex. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a
